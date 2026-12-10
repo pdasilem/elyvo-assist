@@ -28,8 +28,7 @@ Each release contains, per version `X.Y.Z`:
 | Platform | File |
 |----------|------|
 | Windows | `elyvo-assist-X.Y.Z-windows-x64-setup.exe` |
-| macOS (Intel) | `elyvo-assist-X.Y.Z-macos-x64.dmg` |
-| macOS (Apple Silicon) | `elyvo-assist-X.Y.Z-macos-arm64.dmg` |
+| macOS (Apple Silicon) | `elyvo-assist-X.Y.Z-macos-arm64.dmg` (+ `install-macos.sh`) |
 | Debian / Ubuntu | `elyvo-assist-X.Y.Z-linux-x86_64.deb` |
 | Arch / Manjaro | `elyvo-assist-X.Y.Z-1-x86_64.pkg.tar.zst` (+ `install.sh`) |
 
@@ -41,9 +40,16 @@ Each release contains, per version `X.Y.Z`:
 
 ### macOS
 
-1. Download the `.dmg` for your chip — `macos-x64` for Intel, `macos-arm64` for Apple Silicon (M1/M2/M3 and newer).
-2. Open the disk image and drag **Elyvo Assist** into **Applications**.
-3. On first launch, macOS may warn that the app is from an unidentified developer. Right-click the app → **Open** → **Open** to allow it.
+Elyvo Assist runs on Macs with Apple Silicon (M1 and newer) with macOS 12.3 or newer.
+
+1. Open **Terminal** (Applications → Utilities).
+2. Paste this line and press **Return**:
+
+   ```bash
+   curl -fsSL https://github.com/pdasilem/elyvo-assist/releases/latest/download/install-macos.sh | bash
+   ```
+
+The installer downloads Elyvo Assist, puts it into **Applications** and starts it.
 
 > **Linux requirements.** Elyvo Assist targets the **KDE Plasma** desktop on **Wayland**, and integrates with KWin (KDE's compositor). Other desktops (GNOME, etc.) can run the app, but window behaviour may differ. You also need a running **PipeWire** session for microphone and system-audio capture.
 
@@ -227,7 +233,8 @@ To update, download the newest installer for your platform from [Releases](https
 
 - **Arch / Manjaro:** re-run the `install.sh` from the latest release, or `sudo pacman -U` the new `.pkg.tar.zst`.
 - **Debian / Ubuntu:** `sudo apt install ./elyvo-assist-<new-version>-linux-x86_64.deb`.
-- **Windows / macOS:** run the new installer / open the new DMG.
+- **Windows:** run the new installer.
+- **macOS:** run the installation command again.
 
 ---
 

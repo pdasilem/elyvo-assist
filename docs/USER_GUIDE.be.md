@@ -28,8 +28,7 @@ Elyvo Assist — гэта дэсктопны ІІ-асістэнт для сус
 | Платформа | Файл |
 |-----------|------|
 | Windows | `elyvo-assist-X.Y.Z-windows-x64-setup.exe` |
-| macOS (Intel) | `elyvo-assist-X.Y.Z-macos-x64.dmg` |
-| macOS (Apple Silicon) | `elyvo-assist-X.Y.Z-macos-arm64.dmg` |
+| macOS (Apple Silicon) | `elyvo-assist-X.Y.Z-macos-arm64.dmg` (+ `install-macos.sh`) |
 | Debian / Ubuntu | `elyvo-assist-X.Y.Z-linux-x86_64.deb` |
 | Arch / Manjaro | `elyvo-assist-X.Y.Z-1-x86_64.pkg.tar.zst` (+ `install.sh`) |
 
@@ -41,9 +40,16 @@ Elyvo Assist — гэта дэсктопны ІІ-асістэнт для сус
 
 ### macOS
 
-1. Спампуйце `.dmg` для вашага працэсара — `macos-x64` для Intel, `macos-arm64` для Apple Silicon (M1/M2/M3 і навейшыя).
-2. Адкрыйце вобраз дыска і перацягніце **Elyvo Assist** у папку **Applications**.
-3. Пры першым запуску macOS можа папярэдзіць, што праграма ад невядомага распрацоўшчыка. Пстрыкніце па праграме правай кнопкай → **Open** → **Open**, каб дазволіць запуск.
+Elyvo Assist працуе на Mac з Apple Silicon (M1 і навейшыя) з macOS 12.3 і навей.
+
+1. Адкрыйце **Тэрмінал** (Праграмы → Утыліты).
+2. Устаўце гэты радок і націсніце **Return**:
+
+   ```bash
+   curl -fsSL https://github.com/pdasilem/elyvo-assist/releases/latest/download/install-macos.sh | bash
+   ```
+
+Усталёўшчык спампуе Elyvo Assist, пакладзе яго ў **Праграмы** і запусціць.
 
 > **Патрабаванні для Linux.** Elyvo Assist разлічаны на працоўны стол **KDE Plasma** пад **Wayland**. Праграма інтэгравана з KWin (кампазітарам KDE). Іншыя асяроддзі (GNOME і інш.) могуць запускаць праграму, але паводзіны акна могуць адрознівацца. Таксама для захопу мікрафона і сістэмнага гуку неабходна запушчаная сесія **PipeWire**.
 
@@ -227,7 +233,8 @@ Elyvo Assist **не** абнаўляецца сам, але праверка в�
 
 - **Arch / Manjaro:** зноў запусціце `install.sh` з апошняга рэлізу альбо выканайце `sudo pacman -U` для новага `.pkg.tar.zst`.
 - **Debian / Ubuntu:** `sudo apt install ./elyvo-assist-<новая-версія>-linux-x86_64.deb`.
-- **Windows / macOS:** запусціце новы ўсталёўшчык / адкрыйце новы DMG.
+- **Windows:** запусціце новы ўсталёўшчык.
+- **macOS:** выканайце каманду ўсталявання яшчэ раз.
 
 ---
 

@@ -28,8 +28,7 @@ Chaque version contient, pour la version `X.Y.Z` :
 | Plateforme | Fichier |
 |----------|------|
 | Windows | `elyvo-assist-X.Y.Z-windows-x64-setup.exe` |
-| macOS (Intel) | `elyvo-assist-X.Y.Z-macos-x64.dmg` |
-| macOS (Apple Silicon) | `elyvo-assist-X.Y.Z-macos-arm64.dmg` |
+| macOS (Apple Silicon) | `elyvo-assist-X.Y.Z-macos-arm64.dmg` (+ `install-macos.sh`) |
 | Debian / Ubuntu | `elyvo-assist-X.Y.Z-linux-x86_64.deb` |
 | Arch / Manjaro | `elyvo-assist-X.Y.Z-1-x86_64.pkg.tar.zst` (+ `install.sh`) |
 
@@ -41,9 +40,16 @@ Chaque version contient, pour la version `X.Y.Z` :
 
 ### macOS
 
-1. Téléchargez le `.dmg` correspondant à votre puce — `macos-x64` pour Intel, `macos-arm64` pour Apple Silicon (M1/M2/M3 et versions ultérieures).
-2. Ouvrez l'image disque et faites glisser **Elyvo Assist** vers **Applications**.
-3. Au premier lancement, macOS peut avertir que l'application provient d'un développeur non identifié. Faites un clic droit sur l'application → **Ouvrir** → **Ouvrir** pour l'autoriser.
+Elyvo Assist fonctionne sur les Mac avec Apple Silicon (M1 et ultérieurs) sous macOS 12.3 ou ultérieur.
+
+1. Ouvrez **Terminal** (Applications → Utilitaires).
+2. Collez cette ligne et appuyez sur **Retour** :
+
+   ```bash
+   curl -fsSL https://github.com/pdasilem/elyvo-assist/releases/latest/download/install-macos.sh | bash
+   ```
+
+L'installateur télécharge Elyvo Assist, le place dans **Applications** et le lance.
 
 > **Exigences Linux.** Elyvo Assist cible le bureau **KDE Plasma** sous **Wayland**. L'application s'intègre à KWin (le compositeur de KDE). D'autres environnements de bureau (GNOME, etc.) peuvent exécuter l'application, mais le comportement de la fenêtre peut différer. Vous avez également besoin d'une session **PipeWire** active pour la capture du microphone et de l'audio système.
 
@@ -227,7 +233,8 @@ Pour mettre à jour, téléchargez le dernier installateur pour votre plateforme
 
 - **Arch / Manjaro :** relancez le `install.sh` de la dernière version, ou exécutez `sudo pacman -U` sur le nouveau `.pkg.tar.zst`.
 - **Debian / Ubuntu :** `sudo apt install ./elyvo-assist-<nouvelle-version>-linux-x86_64.deb`.
-- **Windows / macOS :** exécutez le nouvel installateur / ouvrez le nouveau DMG.
+- **Windows :** exécutez le nouvel installateur.
+- **macOS :** exécutez à nouveau la commande d'installation.
 
 ---
 

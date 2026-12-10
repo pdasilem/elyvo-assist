@@ -28,8 +28,7 @@ Ogni release contiene, per la versione `X.Y.Z`:
 | Piattaforma | File |
 |----------|------|
 | Windows | `elyvo-assist-X.Y.Z-windows-x64-setup.exe` |
-| macOS (Intel) | `elyvo-assist-X.Y.Z-macos-x64.dmg` |
-| macOS (Apple Silicon) | `elyvo-assist-X.Y.Z-macos-arm64.dmg` |
+| macOS (Apple Silicon) | `elyvo-assist-X.Y.Z-macos-arm64.dmg` (+ `install-macos.sh`) |
 | Debian / Ubuntu | `elyvo-assist-X.Y.Z-linux-x86_64.deb` |
 | Arch / Manjaro | `elyvo-assist-X.Y.Z-1-x86_64.pkg.tar.zst` (+ `install.sh`) |
 
@@ -41,9 +40,16 @@ Ogni release contiene, per la versione `X.Y.Z`:
 
 ### macOS
 
-1. Scarica il `.dmg` corrispondente al tuo chip — `macos-x64` per Intel, `macos-arm64` per Apple Silicon (M1/M2/M3 e successivi).
-2. Apri l'immagine disco e trascina **Elyvo Assist** in **Applicazioni**.
-3. Al primo avvio, macOS potrebbe avvisare che l'app proviene da uno sviluppatore non identificato. Fai clic destro sull'app → **Apri** → **Apri** per consentirne l'esecuzione.
+Elyvo Assist funziona sui Mac con Apple Silicon (M1 e successivi) con macOS 12.3 o successivo.
+
+1. Apri **Terminale** (Applicazioni → Utility).
+2. Incolla questa riga e premi **Invio**:
+
+   ```bash
+   curl -fsSL https://github.com/pdasilem/elyvo-assist/releases/latest/download/install-macos.sh | bash
+   ```
+
+L'installer scarica Elyvo Assist, lo mette in **Applicazioni** e lo avvia.
 
 > **Requisiti Linux.** Elyvo Assist è pensato per il desktop **KDE Plasma** su **Wayland**. L'app si integra con KWin (il compositor di KDE). Altri desktop (GNOME, ecc.) possono eseguire l'app, ma il comportamento della finestra può variare. È inoltre necessaria una sessione **PipeWire** attiva per la cattura del microfono e dell'audio di sistema.
 
@@ -227,7 +233,8 @@ Per aggiornare, scarica il nuovo installer per la tua piattaforma da [Releases](
 
 - **Arch / Manjaro:** riesegui lo script `install.sh` dell'ultima release, oppure esegui `sudo pacman -U` sul nuovo `.pkg.tar.zst`.
 - **Debian / Ubuntu:** `sudo apt install ./elyvo-assist-<nuova-versione>-linux-x86_64.deb`.
-- **Windows / macOS:** esegui il nuovo installer / apri il nuovo DMG.
+- **Windows:** esegui il nuovo installer.
+- **macOS:** esegui di nuovo il comando di installazione.
 
 ---
 
